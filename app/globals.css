@@ -1,51 +1,287 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --card: #f8fafc;
-  --card-foreground: #0f172a;
-  --muted: #64748b;
-  --muted-foreground: #475569;
-  --border: #e2e8f0;
-  --primary: #4f8e38;
-  --primary-foreground: #ffffff;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg-deep: #eeede7;
+  --bg: #f6f5f0;
+  --surface: #fcfbf8;
+  --raised: #edece4;
+  --line: rgba(24, 27, 23, 0.1);
+  --line-strong: rgba(24, 27, 23, 0.18);
+  --text: #181b17;
+  --text-2: #4f554d;
+  --text-3: #666d64;
+  --accent: #386b27;
+  --accent-soft: rgba(56, 107, 39, 0.1);
+  --btn-bg: #181b17;
+  --btn-fg: #fcfbf8;
+  --btn-bg-hover: #000000;
+  --scrim: rgba(24, 27, 23, 0.45);
 }
 
 .dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #1e293b;
-  --card-foreground: #f8fafc;
-  --muted: #94a3b8;
-  --muted-foreground: #cbd5e1;
-  --border: #334155;
-  --primary: #4f8e38;
-  --primary-foreground: #ffffff;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
+  --bg-deep: #0f100f;
+  --bg: #141514;
+  --surface: #1a1c1a;
+  --raised: #222522;
+  --line: rgba(237, 239, 236, 0.09);
+  --line-strong: rgba(237, 239, 236, 0.16);
+  --text: #edefec;
+  --text-2: #a3a8a1;
+  --text-3: #848a82;
+  --accent: #6cb854;
+  --accent-soft: rgba(108, 184, 84, 0.12);
+  --btn-bg: #edefec;
+  --btn-fg: #141514;
+  --btn-bg-hover: #ffffff;
+  --scrim: rgba(8, 9, 8, 0.72);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-primary: var(--primary);
+  --color-bg-deep: var(--bg-deep);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
   --color-accent: var(--accent);
-  
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-soft: var(--accent-soft);
+  --color-btn-bg: var(--btn-bg);
+  --color-btn-fg: var(--btn-fg);
+  --color-btn-bg-hover: var(--btn-bg-hover);
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
+/* Reusable motion primitives */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.rise {
+  animation: rise 400ms var(--ease-ui) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+.fade-in {
+  animation: fadein 180ms var(--ease-ui) both;
+}
+
+.reveal {
+  transition:
+    opacity 420ms var(--ease-ui),
+    transform 420ms var(--ease-ui);
+}
+
+.reveal.is-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Production systems SVG chart helpers */
+.sys-svg text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-3);
+}
+.sys-svg .sys-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.sys-svg .sys-ax {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.sys-svg .sys-main {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sys-svg .sys-alt {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sys-svg .sys-node-rect {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke 140ms var(--ease-ui);
+}
+.sys-svg .sys-nd {
+  cursor: pointer;
+  outline: none;
+}
+.sys-svg .sys-nd:hover .sys-node-rect {
+  stroke: var(--text-3);
+}
+.sys-svg .sys-nd[aria-pressed="true"] .sys-node-rect,
+.sys-svg .sys-nd:focus-visible .sys-node-rect {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.sys-svg .sys-lbl {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.sys-svg .sys-lbl-2 {
+  fill: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.sys-svg .sys-arrow {
+  stroke: var(--text-3);
+  stroke-width: 1.5;
+  fill: none;
+}
+.sys-svg .sys-ms {
+  cursor: pointer;
+  outline: none;
+}
+.sys-svg .sys-ms .sys-hit {
+  fill: transparent;
+}
+.sys-svg .sys-ms .sys-dot {
+  fill: var(--surface);
+  stroke: var(--text-3);
+  stroke-width: 2;
+  transition: stroke 140ms var(--ease-ui), fill 140ms var(--ease-ui);
+}
+.sys-svg .sys-ms:hover .sys-dot {
+  stroke: var(--accent);
+}
+.sys-svg .sys-ms[aria-pressed="true"] .sys-dot {
+  stroke: var(--accent);
+  fill: var(--accent);
+}
+.sys-svg .sys-ms:focus-visible .sys-dot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.sys-play .sys-main,
+.sys-play .sys-alt,
+.sys-play .sys-arrow-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 600ms var(--ease-ui) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.sys-play .sys-alt {
+  animation-delay: 120ms;
+}
+
+/* Native dialog styling */
+dialog.sheet {
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(86vh, 880px);
+  margin: auto;
+  overflow: auto;
+}
+dialog.sheet::backdrop {
+  background: var(--scrim);
+}
+dialog.sheet[open] {
+  animation: rise 200ms var(--ease-ui) both;
+}
+dialog.sheet.cmd-sheet {
+  width: min(560px, calc(100vw - 32px));
+  margin: 12vh auto auto;
+  max-height: 70vh;
+}
+dialog.sheet.cmd-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Tags divider */
+.tag-list span + span::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .reveal.is-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
