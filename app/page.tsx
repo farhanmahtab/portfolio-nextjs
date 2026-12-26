@@ -1,19 +1,21 @@
-import About from "@/components/about/About";
-import Contact from "@/components/contact/Contact";
-import Experience from "@/components/experience/Experience";
-import Main from "@/components/main/Main";
-import Projects from "@/components/projects/Showcase";
-import Skills from "@/components/skill/Skills";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { SkillsSection } from "@/components/sections/SkillsSection";
+import { HomeStructuredData } from "@/components/seo/StructuredData";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col">
-      <Main />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Contact />
-    </div>
+    <>
+      <HomeStructuredData />
+      <HeroSection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <AboutSection />
+      <SkillsSection />
+      <ContactSection />
+    </>
   );
 }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { DEFAULT_METADATA } from "@/lib/seo/metadata";
 import "./globals.css";
-import Navbar from "@/components/navbar/Navbar";
-import PersonSchema from "@/components/schema/PersonSchema";
-import { SEO_CONFIG } from "@/lib/seo/seoConfig";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,36 +16,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: SEO_CONFIG.siteTitle,
-  description: SEO_CONFIG.siteDescription,
-  keywords: SEO_CONFIG.keywords,
-  authors: [{ name: SEO_CONFIG.author }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: SEO_CONFIG.siteUrl,
-    title: SEO_CONFIG.siteTitle,
-    description: SEO_CONFIG.siteDescription,
-    images: [
-      {
-        url: SEO_CONFIG.ogImage.url,
-        width: SEO_CONFIG.ogImage.width,
-        height: SEO_CONFIG.ogImage.height,
-        alt: SEO_CONFIG.ogImage.alt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SEO_CONFIG.siteTitle,
-    description: SEO_CONFIG.siteDescription,
-    images: [SEO_CONFIG.twitterImage],
-  },
-};
-
-import { ThemeProvider } from "@/components/ThemeProvider";
-import Footer from "@/components/Footer";
+export const metadata: Metadata = DEFAULT_METADATA;
 
 export default function RootLayout({
   children,
@@ -53,9 +25,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <PersonSchema />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -65,8 +34,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#main-content"
+            className="sr-only fixed left-4 top-4 z-50 rounded-lg bg-btn-bg px-4 py-2 text-sm font-medium text-btn-fg focus:not-sr-only"
+          >
+            Skip to content
+          </a>
           <Navbar />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
