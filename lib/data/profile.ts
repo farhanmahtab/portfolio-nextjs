@@ -28,7 +28,7 @@ export const PROFILE = {
     linkedin: "https://www.linkedin.com/in/farhan-mahtab-mahi-72037320a/",
   },
   companies: {
-    sazim: { name: "Sazim Tech Ltd" },
+    sazim: { name: "Sazim Tech Ltd", url: "https://www.sazim.io/" },
     bizmotion: { name: "BizMotion", url: "https://www.biz-motion.com/" },
     shellbeehaken: { name: "ShellBeeHaken", url: "https://shellbeehaken.com/" },
     sust: {

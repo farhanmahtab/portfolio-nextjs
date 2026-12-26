@@ -18,7 +18,7 @@ export interface CompanyExperience {
 export const EXPERIENCE: readonly CompanyExperience[] = [
   {
     company: "Sazim Tech Ltd",
-    period: "Oct 2025 – Mar 2026",
+    period: "Apr 2026 – Present",
     roles: [
       {
         title: "Software Engineer L-1",

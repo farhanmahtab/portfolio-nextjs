@@ -33,14 +33,11 @@ export function HomeStructuredData() {
           name: PROFILE.companies.sust.name,
           sameAs: PROFILE.companies.sust.url,
         },
-        worksFor: [
-          { "@type": "Organization", name: PROFILE.companies.sazim.name },
-          {
-            "@type": "Organization",
-            name: PROFILE.companies.bizmotion.name,
-            sameAs: PROFILE.companies.bizmotion.url,
-          },
-        ],
+        worksFor: {
+          "@type": "Organization",
+          name: PROFILE.companies.sazim.name,
+          sameAs: PROFILE.companies.sazim.url,
+        },
         sameAs: [PROFILE.social.github, PROFILE.social.linkedin],
         knowsAbout: [
           "Full-Stack Development",

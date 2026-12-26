@@ -26,7 +26,15 @@ export function AboutSection() {
 
               <p className="mt-5 max-w-[38rem] text-[17px] leading-7 text-ink-2">
                 Most recently I built a document pipeline at{" "}
-                {PROFILE.companies.sazim.name}, with OCR, embeddings and
+                <a
+                  href={PROFILE.companies.sazim.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  {PROFILE.companies.sazim.name}
+                </a>
+                , with OCR, embeddings and
                 sub-100ms semantic search, and a vehicle valuation product at{" "}
                 <a
                   href={PROFILE.companies.bizmotion.url}
